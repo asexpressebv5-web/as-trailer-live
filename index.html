@@ -9,7 +9,7 @@
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #2f4c65;gap:15px;flex-wrap:wrap}header .brand{display:flex;align-items:center;gap:12px;font-weight:800}header .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#17659c;color:#fff;font-size:18px}header .small{font-size:12px;color:var(--muted);font-weight:500}
 button{font:inherit;cursor:pointer}section#login{max-width:475px;margin:7svh auto 30px;padding:23px;border:1px solid #385976;border-radius:16px;background:rgba(16,36,56,.94);box-shadow:0 20px 80px #0005}h1{font-size:24px;line-height:1.2;margin:0 0 12px}p{color:var(--muted)}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;background:#203f5b;border:1px solid #54728c;color:#dbeeff;padding:10px;border-radius:9px;font-weight:700}.tabs button.on{background:#1976b1;color:white;border-color:#74cbff}
 label{display:block;margin-bottom:6px;font-size:13px;color:#c2d9eb}input{width:100%;padding:12px;background:#0a1b2c;color:#fff;border:1px solid #567c97;border-radius:10px;font-size:16px;outline:0}input:focus{border-color:#66cfff}.field{margin:0 0 15px}.main-button{display:block;width:100%;padding:13px;margin-top:12px;background:#1886cb;border:1px solid #59c4ff;border-radius:10px;color:white;font-weight:800;font-size:15px}button:disabled{opacity:.6;cursor:wait}#status{min-height:31px;font-size:13px;color:#fbd3ac;margin-top:10px}#board{width:100%;min-height:calc(100svh - 76px);height:calc(100svh - 76px);border:0;background:#0b1524;display:none}body.show-board{overflow:hidden}body.show-board #login{display:none}body.show-board #board{display:block}body.show-board header{display:none}
-.floating{display:none;position:fixed;z-index:1000;bottom:14px;right:14px;background:#10283a;color:#d9f0ff;border:1px solid #5f89a5;border-radius:12px;padding:10px 13px;box-shadow:0 6px 22px #0007}body.show-board .floating{display:block}#manage{right:auto;left:14px;background:#146a9e}[hidden]{display:none!important}
+.floating{display:none;position:fixed;z-index:1000;bottom:14px;right:14px;background:#10283a;color:#d9f0ff;border:1px solid #5f89a5;border-radius:12px;padding:10px 13px;box-shadow:0 6px 22px #0007}body.show-board .floating{display:block}#switchTruck{left:10px;right:auto;max-width:65vw}#manage{right:auto;left:14px;background:#146a9e}[hidden]{display:none!important}
 #managePanel{display:none;position:fixed;z-index:1100;inset:0;background:rgba(3,12,22,.92);overflow:auto;padding:18px}#managePanel.open{display:block}.manage-card{max-width:800px;margin:3vh auto;padding:21px;background:#142c43;border:1px solid #587994;border-radius:14px}.manage-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.manage-top h2{margin:0;font-size:21px}.subtle{font-size:12px;color:#b9d2e2}.line{border:0;border-top:1px solid #46617a;margin:19px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row .field{flex:1 1 160px;margin:0}.small-button{padding:10px 14px;background:#1e587b;color:white;border:1px solid #619bb9;border-radius:9px;font-weight:700}.red{background:#6d2f39;border-color:#a24e59}.notice{padding:12px;margin:12px 0;border:1px solid #4d738d;background:#1a3e57;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.accounts{display:grid;gap:8px;margin-top:14px}.account{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid #3d607a;border-radius:9px;background:#10243a}.account strong{display:block}.account small{display:block;color:#b3cadd}.login-info{font-size:12px;margin:8px 0;color:#b2c9dd}.hidden{display:none!important}
 @media(max-width:530px){header{padding:9px 12px}section#login{margin:17px 12px;padding:17px;border-radius:12px}h1{font-size:21px}#board{height:100svh;min-height:100svh}.manage-card{padding:13px}#managePanel{padding:8px}.floating{font-size:12px;padding:8px 10px}}
 
@@ -47,7 +47,7 @@ body.embed-mode.show-board #exit{bottom:8px;right:8px;font-size:12px;padding:7px
 <button id="submit" type="button" hidden class="main-button">Inloggen en plattegrond openen</button><div id="status" role="status" aria-live="polite"></div><p id="activationHint" class="login-info">Open de activatielink die je van de planning hebt gekregen in de browser van je telefoon.</p>
 </section>
 <iframe id="board" title="Live A&S terreinplattegrond" loading="eager" referrerpolicy="no-referrer"></iframe>
-<button id="manage" type="button" class="floating" hidden>⚙ Chauffeursbeheer</button><button id="exit" type="button" class="floating">↩ Uitloggen</button>
+<button id="switchTruck" type="button" class="floating" hidden>Wissel vrachtwagen</button><button id="manage" type="button" class="floating" hidden>⚙ Chauffeursbeheer</button><button id="exit" type="button" class="floating">↩ Uitloggen</button>
 <section id="managePanel" aria-label="Chauffeursbeheer" role="dialog" aria-modal="true" aria-labelledby="manageTitle"><div class="manage-card">
 <div class="manage-top"><h2 id="manageTitle">Chauffeursbeheer</h2><button type="button" id="closeManage" class="small-button">Sluiten</button></div>
 <h3>Gekoppelde telefoons</h3><p id="phoneCount"></p><button id="makeDeviceLink" type="button" class="small-button">Activatielink maken</button><div class="field"><label for="deviceLink">Link voor chauffeur</label><input id="deviceLink" readonly></div><div id="deviceList" class="accounts"></div><hr class="line"><p>Alleen de planning kan wachtwoorden wijzigen. Je voert het nieuwe wachtwoord tweemaal in. Na opslaan controleert de server meteen of inloggen daarmee lukt. Geef de chauffeur de exacte gebruikersnaam en het nieuwe wachtwoord.</p>
@@ -153,10 +153,16 @@ async function loadDevices(){
 }
 
 async function openBoard(credential){
+ const requestedMode=mode;
  const data=await request('page',undefined,credential);
+ if(requestedMode!==mode||get()!==credential)return;
  if(typeof data.html!=='string'||!data.html.includes('id="yardDashboard"'))throw new Error('De plattegrond kon niet worden geladen.');
  let html=data.html;
  html=html.replace("let mode=new URLSearchParams(location.search).get('planning')==='1'?'admin':'viewer';",mode==='admin'?"let mode='admin';":"let mode='viewer';");
+ const truck=$('vehiclePlate').selectedOptions[0];
+ const canSwitch=mode==='driver'&&!!deviceToken()&&!!truck?.value;
+ $('switchTruck').hidden=!canSwitch;
+ if(canSwitch)$('switchTruck').textContent=truck.text+' · Wissel vrachtwagen';
  $('board').srcdoc=html;
  document.body.classList.add('show-board');
  $('manage').hidden=mode!=='admin';message('');
@@ -180,7 +186,17 @@ async function login(){
   set(token);await openBoard(token);$('adminCode').value='';
  }catch(e){message('⚠ '+e.message)}finally{working=false;$('submit').disabled=false}
 }
-async function autoLogin(){if(mode==='driver'&&activationCode()){showPhoneName();return}if(mode==='driver'&&await deviceOptions())return;const token=get();if(!token)return;if(mode==='driver'&&!token.startsWith('driver:')){clear();return}
+async function autoLogin(){if(mode==='driver'&&activationCode()){showPhoneName();return}if(mode==='driver'&&deviceToken()){
+  await deviceOptions();
+  if(mode!=='driver')return;
+  const plate=$('vehiclePlate').value;
+  const saved=get();
+  if(!$('deviceFields').hidden&&plate&&saved==='driver:'+deviceToken()+':'+plate){
+   try{await openBoard(saved)}catch(error){message(error.message)}
+  }
+  return;
+ }
+ const token=get();if(!token)return;if(mode==='driver'&&!token.startsWith('driver:')){clear();return}
  try{await openBoard(token)}catch(e){clear();message('Je vorige sessie is verlopen. Log opnieuw in.')}
 }
 async function logout(){const token=get();if(mode==='driver'&&token.startsWith('driver:')&&!deviceToken()){try{await request('driver_logout',{},token)}catch{}}
@@ -324,6 +340,16 @@ async function showEvents(){const list=$('eventList');list.textContent='Logboek 
  for(const ev of d.events){const row=document.createElement('div');row.className='account';const label=document.createElement('span');const date=new Date(ev.time).toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});const act=({'park':'geparkeerd','pickup':'meegenomen','confirm_free':'plek leeg gecontroleerd','admin_assign':'ingedeeld','admin_clear':'vrijgemeld'})[ev.action]||ev.action;const company=({'DFDS WIJCHEN':'DFDS Wijchen','CURRIE':'Currie','FEDEX':'FedEx','A&S':'A&S','OVERIG':'Overig'})[ev.carrier]||'';label.textContent=[date,ev.actor_name,act,ev.slot,company,ev.plate||ev.trailer,ev.other_trailer?'ander nr: '+ev.other_trailer:''].filter(Boolean).join(' · ');row.append(label);list.append(row)}}catch(e){list.textContent='Logboek niet bereikbaar: '+e.message}}
 $('driver').onclick=()=>{changeMode('driver');void autoLogin()};$('planner').onclick=()=>changeMode('admin');$('submit').onclick=login;
 ['username','password','adminCode'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
+$('switchTruck').onclick=async()=>{
+ await logout();
+ $('deviceFields').hidden=true;
+ $('submit').hidden=true;
+ await deviceOptions();
+ if(mode==='driver'&&!$('deviceFields').hidden){
+  message('Kies de vrachtwagen waarmee je nu rijdt.');
+  $('vehiclePlate').focus();
+ }
+};
 $('exit').onclick=logout;$('manage').onclick=showManage;$('closeManage').onclick=()=>$('managePanel').classList.remove('open');$('refreshDrivers').onclick=loadDrivers;$('refreshEvents').onclick=showEvents;$('createDriver').onsubmit=createDriver;
 $('copyCredentials').onclick=async()=>{try{await navigator.clipboard.writeText(created);$('manageMsg').textContent='Inloggegevens gekopieerd'}catch(e){$('manageMsg').textContent='Selecteer en kopieer de gegevens hierboven.'}};
 let suggestionLock=false;$('newName').addEventListener('input',()=>{if(suggestionLock)return;const n=$('newName').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ._-]/g,'').replace(/\s+/g,'.').slice(0,40);$('newLogin').value=n});$('newLogin').addEventListener('input',()=>{suggestionLock=true});
